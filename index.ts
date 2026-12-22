@@ -326,8 +326,14 @@ export default async function (pi: ExtensionAPI) {
 					(m): m is "text" | "image" => m === "text" || m === "image",
 				);
 				const suffixes: string[] = [];
-				if (input.includes("image")) {
+				if (modalities.includes("text")) {
+					suffixes.push("(text)");
+				}
+				if (modalities.includes("image")) {
 					suffixes.push("(image)");
+				}
+				if (modalities.includes("video")) {
+					suffixes.push("(video)");
 				}
 				if (isLoaded) {
 					suffixes.push("(loaded)");
